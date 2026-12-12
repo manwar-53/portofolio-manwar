@@ -1,0 +1,819 @@
+/*======================================
+    1. GLOBAL STYLE
+======================================*/
+
+:root {
+    --bg-dark: #050b1a;
+    --bg-card: #0d1930;
+    --primary: #087bff;
+    --text-white: #f4f7ff;
+    --text-muted: #a8b7d3;
+    --border: rgba (56, 182, 255, 0.25);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            rgba(0, 90, 255, 0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 55%,
+            rgba(0, 140, 255, 0.10),
+            transparent 30%
+        ),
+        #050b1a;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.section {
+    width: 90%;
+    max-width: 1250px;
+    margin: 100px auto;
+}
+
+/* =================================
+   2. BACKGROUND
+================================= */
+
+body {
+    background:
+    radial-gradient(
+        circle at 80% 15%,
+        rgba(0, 90, 255, 0.16),
+        transparent 30%
+    ),
+    radial-gradient(
+        circle at 10% 55%
+        rgba(0, 140, 255, 0.10),
+        transparent 30%
+    ),
+    #050b1a;
+}
+
+/* =================================
+   3. NAVBAR
+================================= */
+
+.navbar {
+    width: 90%;
+    max-width: 1350px;
+    margin: 15px auto;
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* 1. Efek Kaca Bening & Mengilap (Glassmorphism) */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+    /* 2. Garis Tepi & Pantulan Cahaya di Pinggir Kaca */
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.45); /* Kilau lebih terang di atas */
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25); /* Pantulan dalam kaca */
+
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+    overflow: hidden; /* Penting agar kilauan cahaya tidak keluar dari kotak */
+}
+
+/* 3. Animasi Kilauan Cahaya Melintas (Glossy Shine) */
+/* Perbaikan kilauan agar tidak memicu layar melebar ke samping */
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: kilauKaca 5s infinite linear;
+    pointer-events: none;
+    z-index: 1; /* Lapisan kilauan di bawah tombol */
+}
+
+/* Memastikan logo, tombol tema, dan tombol garis tiga berada di atas kilauan */
+.navbar > * {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes kilauKaca {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0 30px 0 auto;
+    padding: 0;
+}
+
+.nav-menu li a {
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--secondary);
+    text-shadow: 0 0 12px var(--primary);
+}
+
+.theme-toggle,
+.menu-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* =================================
+   4. HERO SECTION
+================================= */
+
+.hero {
+    width: 90%;
+    max-width: 1250px;
+    min-height: 570px;
+    margin: 40px auto 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-betwen;
+    gap: 40px;
+
+    position: relative;
+}
+
+.hero-content {
+    flex: 1;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 20px;
+
+    background: rgba (0, 123, 255, 0.12);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #1685ff,
+        #65d4ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 20px;
+    color: #c5d8f5;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 520px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-outline {
+    display: inline-bloxk;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn.outline {
+    background: linear-gradient(
+        90deg,
+        #087bff,
+        #29a9ff
+    );
+
+    color: white;
+    box-shadow: 0 0 20px rgba(8, 123, 255, 0.3);
+}
+
+.btn-primary {
+    border: 1px solid var(--secondary);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: rgba(8, 123, 255, 0.15);
+}
+
+/* =================================
+   5. ANIME PROFILE
+================================= */
+
+.hero-image {
+    flex: 1;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 420px;
+    height: 470px;
+
+    object-fit: contain;
+    height: 480px;
+    object-position: center;
+
+    position: relative;
+    z-index: 1;
+
+    filter: drop-shadow(
+        0 0 25px rgba(0, 123, 255, 0.45)
+    );
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.image.glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+
+    background: #087bff;
+    filter: blur(160px);
+    opacity: 0.35;
+
+    border-radius: 50%;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* =================================
+   6. SECTION HEADING
+================================= */
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading span {
+    color: var(--secondary);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    margin-top: 5px;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: linear-gradient(
+        135deg,
+        rgba(15, 35, 70, 0.9),
+        rgba(8,20,42,0.8),
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+
+    box-shadow: 0 0 30px rgba(0,80,200,0.08);
+}
+
+.about-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    color: var(--text-muted);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 25px;
+    text-align: center;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--secondary);
+    box-shadow: 0 0 20px rgba (8,123, 255, 0.2);
+}
+
+.skill-card h3 {
+    color: var(--secondary);
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =================================
+   7. PROJECTS
+================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    overflow: hidden;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--secondary);
+
+    box-shadow:
+        0 0 25px rgba(0,123,255,0.18);
+}
+
+.project-preview {
+    height: 190px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(8,123,255,0.5),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #102c59,
+            #050b1a
+        );
+}
+
+.project-preview span {
+    color: #83cfff;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    margin-bottom: 7px;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.project-info a {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =================================
+   CONTACT & FOOTER
+================================= */
+
+.contact {
+    text-align: center;
+    padding: 60px 25px;
+
+    background:
+        radial-gradient(
+            circle at top right
+            rgba(8,123,255,0.35),
+            transparent 50%
+        ),
+        #0d1930;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.contact h2 {
+    font-family: 'Space Grotesk', sans-sering;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 15px;
+
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN (REPONSIF HP)
+================================= */
+@media (max-width: 768px) {
+    body.light-mode .nav-menu {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(8, 123, 255, 0.2);
+        box-shadow: 0 15px 35px rgba(8, 123, 255, 0.15);
+    }
+
+    body.light-mode .nav-menu a {
+        color: #0d1930;
+        font-weight: 600;
+    }
+
+    body.light-mode .nav-menu a:hover {
+        color: var(--primary);
+    }
+
+    /* Mencegah layar geser ke kanan-kiri secara total */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Izinkan menu dropdown keluar dari kotak navbar */
+    .navbar {
+    position: fixed; /* Mengunci navbar agar selalu ikut saat di-scroll */
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%); /* Menjaga posisi kotak tetap di tengah layar */
+    width: 90%;
+    max-width: 1350px;
+    margin: 0; /* Margin dihapus karena sudah diatur oleh top & transform */
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Efek Kaca (Glassmorphism) */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+    z-index: 1000;
+    overflow: hidden;
+    }
+
+    /* 1. Tampilkan tombol garis tiga di HP */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* 2. Sembunyikan menu utama secara default di HP */
+    .navbar {
+        overflow: visible;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 65px; /* Disesuaikan karena sekarang posisinya relatif terhadap div pembungkus */
+        right: 0;
+        width: 220px; /* Lebar kotak menu dropdown yang rapi di kanan */
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        background: linear-gradient(
+            135deg,
+            rgba(13, 25, 48, 0.85) 0%,
+            rgba(13, 25, 48, 0.65) 100%
+        );
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 16px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        z-index: 1001;
+    }
+
+    .nav-menu.active {
+        display: flex !important;
+    }
+    
+    body {
+        padding-top: 15px !important;
+    }
+
+    /* 4. Tata letak Hero di HP */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        margin-top: 105px !important;
+    }
+
+    .hero-image img {
+        max-width: 320px;
+        height: 380px;
+    }
+
+    /* 5. Ubah Keahlian menjadi 1 kolom di HP agar tidak melar ke kanan */
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .skill-card {
+        padding: 20px;
+        word-wrap: break-word;
+    }
+
+    .skill-card h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    /* 6. Ubah Proyek menjadi 1 kolom di HP */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   FIX TEXT & BACKGOUND COLORS
+================================= */
+
+/* Warna dasar seluruh halaman */
+body {
+    margin: 0;
+    padding: 120px 0 0 0; /* Memberi ruang cukup di atas agar teks tidak tertutup navbar */
+    overflow-x: clip;
+}
+
+/* Judul terlihat terang */
+h1, h2, h3, h4, h5, h6 {
+    color: #f4f7ff;
+}
+
+/* Paragraf */
+p {
+    color: #b8c7df;
+}
+
+/* Teks navigasi */
+.nav-menu a {
+    color: #dce8ff;
+}
+
+/* Logo */
+.logo {
+    color: #ffffff;
+}
+
+/* Teks kartu */
+.about-card,
+.skill-card,
+.project-card,
+.project-info {
+    color: #f4f7ff;
+}
+
+/* Teks informasi proyek */
+.project-info p,
+.skill-card p {
+    color: #b8c7df;
+}
+
+/* Tombol tema dan menu */
+.theme-toggle,
+.menu-toggle {
+    color: #ffffff;
+}
+
+/* Footer */
+.footer {
+    color: #b8c7df;
+}
+
+/* Judul section */
+.section-heading h2 {
+    color: #ffffff;
+}
+
+/* Judul kontak */
+.contact h2 {
+    color: #ffffff;
+}
+
+/* Pengaturan Dasar agar tidak melebar ke samping */
+☀ {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Mencegah layar geser ke kanan-kiri */
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+body.light-mode {
+    background-color: #f4f7ff !important;
+    background-image: none !important;
+    color: #0d1930 !important;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+body.light-mode .logo,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode .theme-toggle,
+body.light-mode .menu-toggle {
+    color: #0d1930;
+}
+
+body.light-mode div,
+body.light-mode .nav-menu a,
+body.light-mode p,
+body.light-mode .footer {
+    color: #334155;
+}
+
+body.light-mode .about-card,
+body.light-mode .skill-card,
+body.light-mode .project-card,
+body.light-mode .conta  ct {
+    background: #ffffff;
+    color: #0d1930;
+}
+
+/* 1. Membuat link kontak berurut ke bawah dan mengatur ukurannya */
+.contact a {
+    display: block; /* Membuat setiap link turun ke baris baru (seperti di-enter) */
+    width: fit-content; /* Agar area klik pas seukuran teksnya */
+    margin: 12px auto; /* Memberi jarak atas-bawah dan menengahkan teks */
+    font-size: 18px; /* Ubah angka ini jika ingin lebih besar atau lebih kecil */
+    font-weight: 600;
+    color: #f4f7ff; /* Warna putih saat tema gelap */
+    transition: 0.3s;
+}
+
+.contact a:hover {
+    color: var(--primary); /* Berubah biru saat disentuh kursor */
+    transform: translateY(-2px);
+}
+
+/* 2. Mengubah warna link kontak menjadi gelap saat Light Mode (Tema Terang) */
+body.light-mode .contact a {
+    color: #0d1930; /* Warna biru tua/gelap agar kontras di latar putih */
+}
+
+body.light-mode .contact a:hover {
+    color: var(--primary);
+}
